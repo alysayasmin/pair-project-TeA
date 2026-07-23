@@ -3,9 +3,6 @@ const bcrypt = require("bcryptjs");
 
 class AuthCtrl {
 
-    // ==========================
-    // LOGIN PAGE
-    // ==========================
     static async authentikasi(req, res) {
         try {
             res.render("landingPage");
@@ -15,9 +12,6 @@ class AuthCtrl {
         }
     }
 
-    // ==========================
-    // TEACHER LOGIN
-    // ==========================
     static async getTeacherLogin(req, res) {
         try {
 

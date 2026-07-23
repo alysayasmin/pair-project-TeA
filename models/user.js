@@ -27,6 +27,10 @@ module.exports = (sequelize, DataTypes) => {
         otherKey: "CourseId"
       });
     }
+
+    get displayName() {
+        return `${this.role.charAt(0).toUpperCase() + this.role.slice(1)} ${this.username}`;
+    }
   }
   User.init({
     email: {

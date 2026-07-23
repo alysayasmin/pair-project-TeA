@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Course | TeA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0D4715;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/teacher">
+                🍵 TeA
+            </a>
+            <a href="/teacher" class="btn btn-outline-light">
+                Back
+            </a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bold text-center mb-4" style="color:#0D4715;">
+                            Edit Course Name
+                        </h2>
+                        <% if (error) { %>
+                            <div class="alert alert-danger">
+                                <% error.split(",").forEach(err => { %>
+                                    <div><%= err %></div>
+                                <% }) %>
+                            </div>
+                        <% } %>
+
+                        <form action="/teacher/courses/<%= course.id %>/edit" method="POST">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    Course Name
+                                </label>
+                                <input
+                                    type="text"
+                                    name="courseName"
+                                    class="form-control"
+                                    placeholder="Example: Mathematics"
+                                    value="<%= course.courseName %>">
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button
+                                    type="submit"
+                                    class="btn text-white"
+                                    style="background-color:#0D4715;">
+                                    Save Edit
+                                </button>
+                                <a
+                                    href="/teacher"
+                                    class="btn btn-outline-secondary">
+                                    Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

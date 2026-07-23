@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | TeA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0D4715;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/teacher">
+                🍵 TeA
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="text-white me-3">
+                    Teacher
+                </span>
+                <a href="/logout" class="btn btn-outline-light">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-0" style="color:#0D4715;">
+                    Halo, <%= teacher.displayName %>
+                </h2>
+                <small class="text-muted">
+                    Manage your class here.
+                </small>
+            </div>
+            <a href="/teacher/courses/add"
+                class="btn text-white"
+                style="background-color:#0D4715;">
+                + Add Course
+            </a>
+        </div>
+        <!-- Search -->
+        <form method="GET" action="/teacher" class="row g-2 mb-4">
+            <div class="col-md-10">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search Course..."
+                    value="<%= typeof search !== 'undefined' ? search : '' %>">
+            </div>
+            <div class="col-md-2">
+                <button
+                    class="btn w-100 text-white"
+                    style="background-color:#0D4715;">
+                    Search
+                </button>
+            </div>
+        </form>
+
+        <!-- delete allert -->
+        <% if (message) { %>
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <%= message %>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+                </button>
+            </div>
+        <% } %>
+
+        <!-- Table -->
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th width="8%">No</th>
+                            <th>Course Name</th>
+                            <th width="20%">Total Students</th>
+                            <th width="30%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (courses.length > 0) { %>
+                            <% courses.forEach((course, index) => { %>
+                                <tr>
+                                    <td><%= index + 1 %></td>
+                                    <td><%= course.courseName %></td>
+                                    <td><%= course.Enrolls.length %></td>
+                                    <td>
+                                        <a href="/teacher/courses/<%= course.id %>"
+                                            class="btn btn-sm btn-primary">
+                                            Detail
+                                        </a>
+                                        <a href="/teacher/courses/<%= course.id %>/edit"
+                                            class="btn btn-sm btn-warning text-white">
+                                            Edit
+                                        </a>
+                                        <a href="/teacher/courses/<%= course.id %>/delete"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Delete this course?')">
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No course found.
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- script BS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Report | TeA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0D4715;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/teacher">
+                🍵 TeA
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline-light">
+                Back
+            </a>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="text-center fw-bold mb-4" style="color:#0D4715;">
+                            Input Student Report
+                        </h2>
+
+                        <% if (error) { %>
+
+                            <div class="alert alert-danger">
+
+                                <% error.split(",").forEach(err=> { %>
+
+                                    <div>
+                                        <%= err %>
+                                    </div>
+
+                                    <% }) %>
+
+                            </div>
+
+                            <% } %>
+
+                            <!-- <pre><%= JSON.stringify(enroll, null, 2) %></pre> -->
+                                <form action="/teacher/courses/<%= enrollId %>/report" method="POST">
+
+                                    <!-- Student -->
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">
+                                            Student
+                                        </label>
+                                        <input type="text" class="form-control" value="<%= enroll.User.username %>"
+                                            readonly>
+                                    </div>
+
+                                    <!-- Course -->
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">
+                                            Course
+                                        </label>
+                                        <input type="text" class="form-control" value="<%= enroll.Course.courseName %>"
+                                            readonly>
+                                    </div>
+
+                                    <!-- Semester -->
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">
+                                            Semester
+                                        </label>
+                                        <select name="semester" class="form-select">
+                                            <option value="">Choose Semester</option>
+                                            <option value="1">Semester 1</option>
+                                            <option value="2">Semester 2</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Score -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-semibold">
+                                            Score
+                                        </label>
+                                        <input type="number" name="score" class="form-control"
+                                            placeholder="Input score (0-100)" min="0" max="100">
+                                    </div>
+
+                                    <!-- Notes -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-semibold">
+                                            Notes
+                                        </label>
+                                        <textarea name="notes" class="form-control" rows="4"
+                                            placeholder="Write notes about the student's performance..."></textarea>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn text-white" style="background-color:#0D4715;">
+                                            Save Report
+                                        </button>
+                                        <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                                            Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

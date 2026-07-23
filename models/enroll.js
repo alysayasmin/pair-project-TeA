@@ -25,8 +25,20 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   Enroll.init({
-    StudentId: DataTypes.INTEGER,
-    CourseId: DataTypes.INTEGER
+    id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+    allowNull: false
+    },
+    StudentId: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    },
+    CourseId: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    }
   }, {
     sequelize,
     modelName: 'Enroll',

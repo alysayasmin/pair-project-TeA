@@ -1,7 +1,8 @@
 'use strict';
 const {
-  Model
+  Model,Op
 } = require('sequelize');
+// const {op} = require('sequelize')
 module.exports = (sequelize, DataTypes) => {
   class Course extends Model {
     /**
@@ -20,20 +21,48 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: "CourseId",
         otherKey: "StudentId"
       });
+
+      Course.hasMany(models.Enroll, {
+        foreignKey: "CourseId"
+      });
+    }
+
+    static async getAllCourseByTeacher(teacherId, search) {
+      const option = {
+        where: {
+          TeacherId: teacherId
+        },
+        include: [
+          {
+            association: "Enrolls"
+          }
+        ]
+      };
+
+      if (search) {
+        option.where.courseName = {
+          [Op.iLike]: `%${search}%`
+        };
+      }
+
+      return await Course.findAll(option);
     }
   }
   Course.init({
     TeacherId: {
-      type:DataTypes.INTEGER,
-      allowNull:false,
+      type: DataTypes.INTEGER,
+      allowNull: false,
 
     },
     courseName: {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
+        notNull: {
+          msg: "Masukkan nama mata pelajaran"
+        },
         notEmpty: {
-          msg: "Course name is required"
+          msg: "Masukkan nama mata pelajaran"
         }
       }
     }

@@ -10,8 +10,6 @@ router.use(authorizationTeacher);
 router.get("/", Teacher.teacherDashboard);
 
 // Course
-router.get("/courses", Teacher.listCourse);
-
 router.get("/courses/add", Teacher.getCourse);
 
 router.post("/courses/add", Teacher.saveCourse);

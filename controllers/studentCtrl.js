@@ -2,7 +2,7 @@ class Student{
 
     static async studentDashboard(req, res){
         try {
-            res.send("student punya")
+            res.render("dashmurid")
         } catch (error) {
             console.log(error);
             res.send(error)
