@@ -3,8 +3,9 @@ const teacherRoutes = require("./teacher");
 const studentRoutes = require("./student");
 const AuthCtrl = require("../controllers/authCtrl");
 
-// Home
-router.get("/", AuthCtrl.home);
+router.get("/", (req,res)=>{
+    res.redirect("/login");
+});
 
 // Authentication
 router.get("/login", AuthCtrl.authentikasi);

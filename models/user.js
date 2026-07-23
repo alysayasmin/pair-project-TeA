@@ -30,8 +30,11 @@ module.exports = (sequelize, DataTypes) => {
   }
   User.init({
     email: {
-      type:DataTypes.STRING,
-      allowNull:false,
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: {
+        msg: "Email already exists"
+      },
       validate: {
         notNull: {
           msg: "Email is required"
@@ -58,15 +61,36 @@ module.exports = (sequelize, DataTypes) => {
     },
     role: {
       type: DataTypes.STRING,
+      allowNull: false,
       validate: {
+        notNull: {
+          msg: "Role is required"
+        },
         isIn: {
           args: [["teacher", "student"]],
           msg: "Invalid role"
         }
       }
     },
-    isActive: DataTypes.BOOLEAN,
-    username: DataTypes.STRING
+    isActive: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true
+    },
+    username: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        unique: {
+            msg: "Username already exists"
+        },
+        validate: {
+            notNull: {
+                msg: "Username is required"
+            },
+            notEmpty: {
+                msg: "Username is required"
+            }
+        }
+    }
   }, {
     sequelize,
     modelName: 'User',

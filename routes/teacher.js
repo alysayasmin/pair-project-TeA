@@ -1,6 +1,11 @@
 const Teacher = require("../controllers/teacherCtrl");
 const router = require("express").Router();
 
+const {authentication,authorizationTeacher} = require("../middlewares/authentication");
+
+router.use(authentication);
+router.use(authorizationTeacher);
+
 // Dashboard
 router.get("/", Teacher.teacherDashboard);
 

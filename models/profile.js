@@ -18,7 +18,18 @@ module.exports = (sequelize, DataTypes) => {
   }
   Profile.init({
     UserId: DataTypes.INTEGER,
-    fullName: DataTypes.STRING
+    fullName: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      validate: {
+        notNull: {
+          msg: "Full Name is required"
+        },
+        notEmpty: {
+          msg: "Full Name is required"
+        }
+      }
+    }
   }, {
     sequelize,
     modelName: 'Profile',

@@ -6,7 +6,6 @@ const session = require("express-session");
 
 app.set("view engine", "ejs")
 app.use(express.urlencoded({ extended: false }))
-app.use('/', router)
 app.use(
     session({
         secret: "tea-secret",
@@ -14,6 +13,8 @@ app.use(
         saveUninitialized: false
     })
 );
+app.use('/', router)
+
 
 app.listen(port, () => {
     console.log(`Risol mayo harga Rp.${port}`)
