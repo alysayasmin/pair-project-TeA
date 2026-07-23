@@ -1,48 +1,31 @@
 const router = require("express").Router();
-
 const teacherRoutes = require("./teacher");
 const studentRoutes = require("./student");
+const AuthCtrl = require("../controllers/authCtrl");
 
 // Home
-router.get("/", (req, res) => {
-    res.render("home");
-});
+router.get("/", AuthCtrl.home);
 
 // Authentication
-router.get("/login", (req, res) => {
-    res.render("login");
-});
+router.get("/login", AuthCtrl.authentikasi);
 
 // Teacher Login
-router.get("/login/teacher", (req, res) => {
-    res.render("teacherLogin");
-});
+router.get("/login/teacher", AuthCtrl.getTeacherLogin);
 
-router.post("/login/teacher", (req, res) => {
-    // Login Teacher
-});
+router.post("/login/teacher", AuthCtrl.postTeacherLogin);
 
 // Student Login
-router.get("/login/student", (req, res) => {
-    res.render("studentLogin");
-});
+router.get("/login/student", AuthCtrl.getStudentLogin);
 
-router.post("/login/student", (req, res) => {
-    // Login Student
-});
+router.post("/login/student", AuthCtrl.postStudentLogin);
 
 // Register Student
-router.get("/register", (req, res) => {
-    res.render("register");
-});
+router.get("/register", AuthCtrl.getRegistStudent);
 
-router.post("/register", (req, res) => {
-    // Register Student
-});
+router.post("/register", AuthCtrl.postRegistStudent);
 
-router.get("/logout", (req, res) => {
-    // Logout
-});
+//logout
+router.get("/logout", AuthCtrl.logout);
 
 router.use("/teacher", teacherRoutes);
 router.use("/student", studentRoutes);

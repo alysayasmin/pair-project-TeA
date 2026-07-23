@@ -1,46 +1,27 @@
+const Teacher = require("../controllers/teacherCtrl");
 const router = require("express").Router();
 
 // Dashboard
-router.get("/", (req, res) => {
-    res.render("teacher/dashboard");
-});
+router.get("/", Teacher.teacherDashboard);
 
 // Course
-router.get("/courses", (req, res) => {
-    // List Course
-});
+router.get("/courses", Teacher.listCourse);
 
-router.get("/courses/add", (req, res) => {
-    // Form Add Course
-});
+router.get("/courses/add", Teacher.getCourse);
 
-router.post("/courses/add", (req, res) => {
-    // Save Course
-});
+router.post("/courses/add", Teacher.saveCourse);
 
-router.get("/courses/:id", (req, res) => {
-    // Course Detail
-});
+router.get("/courses/:id", Teacher.courseDetail);
 
-router.get("/courses/:id/edit", (req, res) => {
-    // Form Edit Course
-});
+router.get("/courses/:id/edit", Teacher.formEditCourse);
 
-router.post("/courses/:id/edit", (req, res) => {
-    // Update Course
-});
+router.post("/courses/:id/edit", Teacher.updateCourse);
 
-router.get("/courses/:id/delete", (req, res) => {
-    // Delete Course
-});
+router.get("/courses/:id/delete", Teacher.deleteCourse);
 
 // Report Card
-router.get("/courses/:id/report", (req, res) => {
-    // Form Input Report
-});
+router.get("/courses/:id/report", Teacher.formInputReport);
 
-router.post("/courses/:id/report", (req, res) => {
-    // Save Report Card
-});
+router.post("/courses/:id/report", Teacher.saveReport);
 
 module.exports = router;

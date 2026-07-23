@@ -1,27 +1,18 @@
 const router = require("express").Router();
+const Student = require("../controllers/studentCtrl");
 
 // Dashboard
-router.get("/", (req, res) => {
-    res.render("student/dashboard");
-});
+router.get("/", Student.studentDashboard);
 
 // My Courses
-router.get("/courses", (req, res) => {
-    // List My Courses
-});
+router.get("/courses", Student.course);
 
 // Enroll
-router.get("/enroll", (req, res) => {
-    // Form Enroll
-});
+router.get("/enroll", Student.getEnroll);
 
-router.post("/enroll", (req, res) => {
-    // Save Enroll
-});
+router.post("/enroll", Student.postEnroll);
 
 // Report Card
-router.get("/report-card", (req, res) => {
-    // My Report Card
-});
+router.get("/reportcard", Student.reportCard);
 
 module.exports = router;

@@ -1,11 +1,20 @@
-const express = require("express");
-const app = express();
+const express = require('express')
+const router = require('./routes')
+const app = express()
+const port = 3000
+const session = require("express-session");
 
-const routes = require("./routes");
+app.set("view engine", "ejs")
+app.use(express.urlencoded({ extended: false }))
+app.use('/', router)
+app.use(
+    session({
+        secret: "tea-secret",
+        resave: false,
+        saveUninitialized: false
+    })
+);
 
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-
-app.use("/", routes);
-
-module.exports = app;
+app.listen(port, () => {
+    console.log(`Risol mayo harga Rp.${port}`)
+})
