@@ -128,9 +128,6 @@ class Teacher {
 
             const { id } = req.params;
             const { error } = req.query;
-
-            
-
             const enroll = await Enroll.findOne({
                 where: {
                     id: req.params.id

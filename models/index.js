@@ -37,8 +37,8 @@ Object.keys(db).forEach(modelName => {
   }
 });
 
-console.log(db.Enroll.primaryKeyAttributes);
-console.log(db.Enroll.rawAttributes.id);
+// console.log(db.Enroll.primaryKeyAttributes);
+// console.log(db.Enroll.rawAttributes.id);
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Transcript | TeA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0D4715;">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/student">
+                🍵 TeA
+            </a>
+
+            <div class="collapse navbar-collapse">
+
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link <%= active === 'dashboard' ? 'active fw-bold' : '' %>"
+                            href="/student">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link <%= active === 'courses' ? 'active fw-bold' : '' %>"
+                            href="/student/courses">
+                            My Courses
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-4">
+                        <a class="nav-link <%= active === 'transcript' ? 'active fw-bold' : '' %>"
+                            href="/student/transcript">
+                            Transcript
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-3 text-white">
+                        Welcome,
+                        <strong><%= student.displayName %></strong>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/logout" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <div class="card shadow">
+
+            <div class="card-header text-white"
+                style="background-color:#0D4715;">
+
+                <h3 class="mb-0">
+                    🎓 Academic Transcript
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6">
+
+                        <h5>
+                            Student
+                        </h5>
+
+                        <p>
+                            <%= student.username %>
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6 text-md-end">
+
+                        <h5>
+                            Generated
+                        </h5>
+
+                        <p>
+                            <%= new Date().toLocaleDateString() %>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-success text-center">
+
+                        <tr>
+
+                            <th>No</th>
+                            <th>Course</th>
+                            <th>Teacher</th>
+                            <th>Semester</th>
+                            <th>Score</th>
+                            <th>Grade</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% reports.forEach((report,index)=>{ %>
+
+                            <tr>
+
+                                <td class="text-center">
+                                    <%= index + 1 %>
+                                </td>
+
+                                <td>
+                                    <%= report.Course.courseName %>
+                                </td>
+
+                                <td>
+                                    <%= report.Course.User.username %>
+                                </td>
+
+                                <td class="text-center">
+                                    <%= report.ReportCard.semester %>
+                                </td>
+
+                                <td class="text-center">
+                                    <%= report.ReportCard.score %>
+                                </td>
+
+                                <td class="text-center">
+
+                                    <% if(report.ReportCard.grade === "A"){ %>
+
+                                        <span class="badge bg-success">
+                                            A
+                                        </span>
+
+                                    <% } else if(report.ReportCard.grade === "B"){ %>
+
+                                        <span class="badge bg-primary">
+                                            B
+                                        </span>
+
+                                    <% } else if(report.ReportCard.grade === "C"){ %>
+
+                                        <span class="badge bg-warning text-dark">
+                                            C
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="badge bg-danger">
+                                            <%= report.ReportCard.grade %>
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+                <div class="row mt-5">
+
+                    <div class="col-md-6 offset-md-6">
+
+                        <table class="table">
+
+                            <tr>
+
+                                <th>
+                                    Average Score
+                                </th>
+
+                                <td class="text-end fw-bold">
+                                    <%= average %>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+                                    Overall Grade
+                                </th>
+
+                                <td class="text-end">
+
+                                    <% if(overallGrades === "A"){ %>
+
+                                        <span class="badge bg-success fs-6">
+                                            A
+                                        </span>
+
+                                    <% } else if(overallGrades === "B"){ %>
+
+                                        <span class="badge bg-primary fs-6">
+                                            B
+                                        </span>
+
+overallGrades
+                                        <span class="badge bg-warning text-dark fs-6">
+                                            C
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="badge bg-danger fs-6">
+                                            <%= overallGrades %>
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer bg-white d-flex justify-content-between">
+
+                <a href="/student/courses"
+                    class="btn btn-secondary">
+
+                    ← Back
+
+                </a>
+
+                <a href="/student/transcript/pdf"
+                    class="btn btn-danger">
+
+                    📄 Download PDF
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

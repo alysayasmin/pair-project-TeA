@@ -61,6 +61,10 @@ module.exports = (sequelize, DataTypes) => {
         }
       }
     },
+    grade: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
     semester: {
       type: DataTypes.INTEGER,
       allowNull: false,

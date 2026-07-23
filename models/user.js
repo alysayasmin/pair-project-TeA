@@ -34,23 +34,33 @@ module.exports = (sequelize, DataTypes) => {
   }
   User.init({
     email: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      unique: {
-        msg: "Email already exists"
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: {
+      msg: "Email already exists"
+    },
+    validate: {
+      notNull: {
+        msg: "Email is required"
       },
-      validate: {
-        notNull: {
-          msg: "Email is required"
-        },
-        notEmpty: {
-          msg: "Email is required"
-        },
-        isEmail: {
-          msg: "Invalid email format"
+      notEmpty: {
+        msg: "Email is required"
+      },
+      isEmail: {
+        msg: "Invalid email format"
+      },
+      isStudentEmail(value) {
+        if (this.role === "student" && !value.endsWith("@student.com")) {
+          throw new Error("Student email must end with @student.com");
+        }
+      },
+      isTeacherEmail(value) {
+        if (this.role === "teacher" && !value.endsWith("@teacher.com")) {
+          throw new Error("Teacher email must end with @teacher.com");
         }
       }
-    },
+    }
+  },
     password: {
       type: DataTypes.STRING,
       allowNull: false,

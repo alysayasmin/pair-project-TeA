@@ -1,7 +1,7 @@
-function authentication(req, res, next) {
+function authentication(req,res,next){
 
-    if (!req.session.userId) {
-        return res.redirect("/login/teacher");
+    if(!req.session.userId){
+        return res.redirect("/login");
     }
 
     next();
@@ -16,4 +16,13 @@ function authorizationTeacher(req, res, next){
     next();
 }
 
-module.exports = {authentication,authorizationTeacher};
+function authorizationStudent(req, res, next){
+
+    if(req.session.role !== "student"){
+        return res.redirect("/");
+    }
+
+    next();
+}
+
+module.exports = {authentication,authorizationTeacher,authorizationStudent};

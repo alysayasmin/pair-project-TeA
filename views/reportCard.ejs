@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Card | TeA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0D4715;">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/student">
+                🍵 TeA
+            </a>
+
+            <div class="collapse navbar-collapse">
+
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link <%= active === 'dashboard' ? 'active fw-bold' : '' %>"
+                            href="/student">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link <%= active === 'courses' ? 'active fw-bold' : '' %>"
+                            href="/student/courses">
+                            My Courses
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-4">
+                        <a class="nav-link <%= active === 'transcript' ? 'active fw-bold' : '' %>"
+                            href="/student/transcript">
+                            Transcript
+                        </a>
+                    </li>
+
+                    <li class="nav-item me-3 text-white">
+                        Welcome,
+                        <strong><%= student.displayName %></strong>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/logout" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="card shadow">
+
+                    <div class="card-header text-white"
+                        style="background-color:#0D4715;">
+
+                        <h3 class="mb-0">
+                            📑 Report Card
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="text-muted">Student</label>
+
+                                <h5>
+                                    <%= student.username %>
+                                </h5>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="text-muted">Teacher</label>
+
+                                <h5>
+                                    <%= enroll.Course.User.username %>
+                                </h5>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="text-muted">Course</label>
+
+                                <h5>
+                                    <%= enroll.Course.courseName %>
+                                </h5>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="text-muted">Semester</label>
+
+                                <h5>
+                                    <%= enroll.ReportCard.semester %>
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="text-center py-4">
+
+                            <h6 class="text-muted">
+                                Final Score
+                            </h6>
+
+                            <h1 class="display-1 fw-bold text-success">
+                                <%= enroll.ReportCard.score %>
+                            </h1>
+
+                            <% if(enroll.ReportCard.grade === "A"){ %>
+
+                                <span class="badge bg-success fs-5 px-4 py-2">
+                                    Grade A
+                                </span>
+
+                            <% } else if(enroll.ReportCard.grade === "B"){ %>
+
+                                <span class="badge bg-primary fs-5 px-4 py-2">
+                                    Grade B
+                                </span>
+
+                            <% } else if(enroll.ReportCard.grade === "C"){ %>
+
+                                <span class="badge bg-warning text-dark fs-5 px-4 py-2">
+                                    Grade C
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-danger fs-5 px-4 py-2">
+                                    Grade <%= enroll.ReportCard.grade %>
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-3">
+                            Teacher's Notes
+                        </h5>
+
+                        <div class="alert alert-light border">
+
+                            <%= enroll.ReportCard.notes %>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer bg-white d-flex justify-content-between">
+
+                        <a href="/student/courses"
+                            class="btn btn-secondary">
+
+                            ← Back
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
