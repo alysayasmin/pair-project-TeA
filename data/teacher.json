@@ -1,0 +1,16 @@
+[
+    {
+        "email": "wahyuning@gmail.com",
+        "password": "Wahyuning123",
+        "role": "teacher",
+        "isActive": true,
+        "username": "msAyu"
+    },
+    {
+        "email": "adi@gmail.com",
+        "password": "Adi123",
+        "role": "teacher",
+        "isActive": true,
+        "username": "mrAdi"
+    }
+]

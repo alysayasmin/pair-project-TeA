@@ -1,0 +1,22 @@
+[
+    {
+        "TeacherId": 1,
+        "courseName": "Matematika"
+    },
+    {
+        "TeacherId": 1,
+        "courseName": "Fisika"
+    },
+    {
+        "TeacherId": 2,
+        "courseName": "Bahasa Inggris"
+    },
+    {
+        "TeacherId": 2,
+        "courseName": "Biologi"
+    },
+    {
+        "TeacherId": 1,
+        "courseName": "Sejarah"
+    }
+]
